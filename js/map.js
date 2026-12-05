@@ -1,6 +1,17 @@
-// Map centered on the river, also make this as an input later
+// =====================================
+// WRM Map Initialization
+// =====================================
 var map = L.map('map');
 
+// OSM tiles
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {attribution:'&copy; OpenStreetMap contributors'}
+).addTo(map)
+
+// =====================================
+// Key WRM Landmarks/Infrastructure
+// =====================================
 var key_landmarks = [
     {
         coords: [-6.2492472, 106.9953392],
@@ -40,14 +51,10 @@ map.fitBounds(
     {padding: [100,100]} // give padding from the key landmarks
 );
 
-// OSM tiles
-L.tileLayer(
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {attribution:'&copy; OpenStreetMap contributors'}
-).addTo(map)
 
-
-// Create separate layer groups
+// =====================================
+// WRM layer groups
+// =====================================
 var mainRiver = L.layerGroup().addTo(map);
 var rivers = L.layerGroup().addTo(map);
 var reservoirs = L.layerGroup().addTo(map);
@@ -59,16 +66,16 @@ fetch('wrm/rivers/kalimalang.geojson') // <--------- make this as input
     .then(data => L.geoJSON(data, {
         style: {
             color: 'blue',
-            weight: 3
+            weight: 4
         }
     }).addTo(mainRiver));
 
 // Load remaining rivers
-fetch('wrm/rivers/citarum.geojson') // <--------- make this as input
+fetch('wrm/rivers/cikarang_hulu.geojson') // <--------- make this as input
     .then(response => response.json())
     .then(data => L.geoJSON(data, {
         style: {
-            color: 'blue',
+            color: 'red',
             weight: 3
         }
     }).addTo(rivers));
@@ -89,7 +96,10 @@ fetch('wrm/adm_boundaries/bekasi_kota.geojson') // <--------- make this as input
         }
     }).addTo(boundaries));
 
-// Add layer control
+
+// =====================================
+// Layer control
+// =====================================
 L.control.layers(null, {
     "Kalimalang": mainRiver, // <--------- make this as input
     "Source Rivers": rivers,
