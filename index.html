@@ -81,6 +81,7 @@
 
             
             // Create separate layer groups
+            var mainRiver = L.layerGroup().addTo(map);
             var rivers = L.layerGroup().addTo(map);
             var reservoirs = L.layerGroup().addTo(map);
             var boundaries = L.layerGroup().addTo(map);
@@ -93,7 +94,7 @@
                         color: 'blue',
                         weight: 3
                     }
-                }));
+                }).addTo(mainRiver));
 
             // Load remaining rivers
             fetch('wrm/rivers/citarum.geojson')
@@ -123,7 +124,8 @@
             
             // Add layer control
             L.control.layers(null, {
-                "Rivers": rivers,
+                "Kalimalang": mainRiver,
+                "Source Rivers": rivers,
                 "Lakes and Reservoirs": reservoirs,
                 "Administrative Boundaries": boundaries
             }).addTo(map);
