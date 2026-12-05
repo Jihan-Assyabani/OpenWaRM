@@ -41,13 +41,23 @@
             // Map centered on the river, also make this as an input later
             var map = L.map('map');
 
-            var bounds = [
-                [-6.2771588,106.885804], //Teluk Jakarta (lat, lon) 
-                [-6.2536536,107.1154294] //Bendung Curug Klari (lat, lon)
+            var markers = [
+                [-6.2492472,106.9953392], //Bendung Bekasi (lat, lon) 
+                [-6.4468682,107.3761718] //Bendung Curug Klari (lat, lon)
             ]
             
+            // Create markers
+            markers.forEach(function(coords) {
+                L.marker(coords).addTo(map);
+            });
+            
+            // Automatically fit all markers
+            map.fitBounds(markers);
+            
             // Set initial visible area
-            map.fitBounds(bounds);
+            map.fitBounds(bounds, {
+                padding: [30,30]    
+            });
 
             // OSM tiles
             L.tileLayer(
@@ -57,16 +67,16 @@
 
             // key landmarks:
             // Bendung Bekasi
-            L.marker([-6.2492472,106.9953392])
-                .addTo(map)
-                .bindPopup('Bendung Bekasi, Kota Bekasi')
-                .openPopup()
+            //L.marker([-6.2492472,106.9953392])
+            //    .addTo(map)
+            //    .bindPopup('Bendung Bekasi, Kota Bekasi')
+            //    .openPopup()
             
             // Bendung Curug Klari
-            L.marker([-6.4468682,107.3761718])
-                .addTo(map)
-                .bindPopup('Bendung Curug Klari, Karawang')
-                .openPopup()
+            // L.marker([-6.4468682,107.3761718])
+            //    .addTo(map)
+            //    .bindPopup('Bendung Curug Klari, Karawang')
+            //    .openPopup()
         </script>
     </body>
 </html>
