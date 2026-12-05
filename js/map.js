@@ -51,6 +51,25 @@ map.fitBounds(
     {padding: [100,100]} // give padding from the key landmarks
 );
 
+// Show details of the landmark
+var popupContent = `
+    <div style="width: 250px;">
+
+        <h3>${location.name}</h3>
+
+        <img src="${location.photo}"
+             style="width:100%; border-radius:5px;">
+
+        <hr>
+
+        <b>River:</b> ${location.river}<br>
+        <b>Type:</b> ${location.type}<br>
+
+        <p>${location.description}</p>
+
+    </div>
+`;
+
 
 // =====================================
 // WRM layer groups
