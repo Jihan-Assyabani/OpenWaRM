@@ -1,3 +1,4 @@
+```text
 OpenWaRM
 │
 ├── index.html
@@ -15,3 +16,4 @@ OpenWaRM
 │
 └── images/
     └── logo.png
+```
