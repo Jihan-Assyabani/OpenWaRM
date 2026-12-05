@@ -4,11 +4,18 @@ var map = L.map('map');
 var key_landmarks = [
     {
         coords: [-6.2492472, 106.9953392],
-        name: "Bendung Bekasi"
+        name: "Bendung Bekasi",
+        photo: "assets/images/syphon_bekasi.jpg"
+    },
+    {
+        coords: [-6.2918308, 107.1152153],
+        name: "Bendung Cikarang",
+        photo: "assets/images/bendung_cikarang.jpg"
     },
     {
         coords: [-6.4468682, 107.3761718],
-        name: "Bendung Curug Klari"
+        name: "Bendung Curug Klari",
+        photo: "assets/images/bendung_curug.jpg"
     }
 ]
 
