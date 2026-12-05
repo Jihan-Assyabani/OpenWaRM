@@ -1,0 +1,64 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <!--make this as an input later--> 
+        <title>Water Quality Dashboard</title> 
+        <meta charset="utf-8">
+
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1">
+        
+        <!-- Leaflet CSS-->
+        <link rel="stylesheet"
+              href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"> 
+        
+        <style>
+            body {
+                margin: 0;
+                font-family: Helvetica, sans-serif;
+            }
+
+            h1 {
+                text-align: center;
+                padding: 10px;
+            }
+
+            #map {
+                height: 85vh;
+                width: 100%;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>River map</h1>
+        <div id="map"></div>
+
+        <!-- Leaflet JS-->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> 
+    
+        <script>
+            // Map centered on the river, also make this as an input later
+            var map = L.map('map').setView([-6.2564387,107.0036101], 12);
+
+            // OSM tiles
+            L.tileLayer(
+                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                {attribution:'&copy; OpenStreetMap contributors'}
+            ).addTo(map)
+
+            // key landmarks:
+            // Bendung Bekasi
+            L.marker([-6.2492472,106.9953392])
+                .addTo(map)
+                .bindPopup('Bendung Bekasi')
+                .openPopup()
+            
+            // Bendung Curug
+            L.marker([-6.2492472,106.9953392])
+                .addTo(map)
+                .bindPopup('Bendung Curug')
+                .openPopup()
+        </script>
+    </body>
+</html>
