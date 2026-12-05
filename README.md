@@ -9,6 +9,6 @@ OpenWaRM Dashboard
 │   ├── rivers/
 │   ├── reseroirs/
 │   └── adm_boundaries/
-└── images/
+└── assets/
     └── logo.png
 ```
