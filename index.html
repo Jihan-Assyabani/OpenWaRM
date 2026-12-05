@@ -80,48 +80,43 @@
             ).addTo(map)
 
             
-            // Load GeoJSON file
+            // Create separate layer groups
+            var rivers = L.layerGroup().addTo(map);
+            var reservoirs = L.layerGroup().addTo(map);
+            var boundaries = L.layerGroup().addTo(map);
+            
+            // Load rivers
             fetch('wrm/rivers/kalimalang.geojson')
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Could not load GeoJSON file');
+                .then(response => response.json())
+                .then(data => L.geoJSON(data, {
+                    style: {
+                        color: 'blue',
+                        weight: 3
                     }
-                    return response.json();
-                })
-                .then(data => {
+                }).addTo(rivers));
             
-                    // Add GeoJSON to map
-                    var riverLayer = L.geoJSON(data, {
+            // Load reservoirs
+            fetch('wrm/reservoirs/jatiluhur.geojson')
+                .then(response => response.json())
+                .then(data => L.geoJSON(data).addTo(dams));
             
-                        // Customize appearance
-                        style: function(feature) {
-                            return {
-                                color: 'blue',
-                                weight: 4,
-                                opacity: 0.8
-                            };
-                        },
+            // Load boundaries
+            fetch('wrm/adm_boundaries/adm_bekasi_kota.geojson')
+                .then(response => response.json())
+                .then(data => L.geoJSON(data, {
+                    style: {
+                        color: 'black',
+                        weight: 1,
+                        fillOpacity: 0.05
+                    }
+                }).addTo(boundaries));
             
-                        // Add popup information
-                        onEachFeature: function(feature, layer) {
-                            if (feature.properties) {
-                                layer.bindPopup(
-                                    '<b>' + feature.properties.name + '</b><br>' +
-                                    'Type: ' + feature.properties.type + '<br>' +
-                                    feature.properties.description
-                                );
-                            }
-                        }
-            
-                    }).addTo(map);
-            
-                    // Automatically zoom to GeoJSON features
-                    map.fitBounds(riverLayer.getBounds());
-            
-                })
-                .catch(error => {
-                    console.error('Error loading GeoJSON:', error);
-                });
+            // Add layer control
+            L.control.layers(null, {
+                "Rivers": rivers,
+                "Lakes and Reservoirs": dams,
+                "Administrative Boundaries": boundaries
+            }).addTo(map);
 
         </script>
     </body>
