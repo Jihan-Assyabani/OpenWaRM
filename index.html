@@ -101,7 +101,7 @@
                 .then(data => L.geoJSON(data).addTo(dams));
             
             // Load boundaries
-            fetch('wrm/adm_boundaries/adm_bekasi_kota.geojson')
+            fetch('wrm/adm_boundaries/bekasi_kota.geojson')
                 .then(response => response.json())
                 .then(data => L.geoJSON(data, {
                     style: {
