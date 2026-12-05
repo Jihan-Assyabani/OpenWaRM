@@ -79,6 +79,50 @@
                 {attribution:'&copy; OpenStreetMap contributors'}
             ).addTo(map)
 
+            
+            // Load GeoJSON file
+            fetch('wrm/rivers/kalimalang.geojson')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Could not load GeoJSON file');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+            
+                    // Add GeoJSON to map
+                    var riverLayer = L.geoJSON(data, {
+            
+                        // Customize appearance
+                        style: function(feature) {
+                            return {
+                                color: 'blue',
+                                weight: 4,
+                                opacity: 0.8
+                            };
+                        },
+            
+                        // Add popup information
+                        onEachFeature: function(feature, layer) {
+                            if (feature.properties) {
+                                layer.bindPopup(
+                                    '<b>' + feature.properties.name + '</b><br>' +
+                                    'Type: ' + feature.properties.type + '<br>' +
+                                    feature.properties.description
+                                );
+                            }
+                        }
+            
+                    }).addTo(map);
+            
+                    // Automatically zoom to GeoJSON features
+                    map.fitBounds(riverLayer.getBounds());
+            
+                })
+                .catch(error => {
+                    console.error('Error loading GeoJSON:', error);
+                });
+
         </script>
     </body>
 </html>
