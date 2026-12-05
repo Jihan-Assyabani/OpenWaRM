@@ -85,8 +85,18 @@
             var reservoirs = L.layerGroup().addTo(map);
             var boundaries = L.layerGroup().addTo(map);
             
-            // Load rivers
+            // Load main river
             fetch('wrm/rivers/kalimalang.geojson')
+                .then(response => response.json())
+                .then(data => L.geoJSON(data, {
+                    style: {
+                        color: 'blue',
+                        weight: 3
+                    }
+                }));
+
+            // Load remaining rivers
+            fetch('wrm/rivers/citarum.geojson')
                 .then(response => response.json())
                 .then(data => L.geoJSON(data, {
                     style: {
