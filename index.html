@@ -41,21 +41,30 @@
             // Map centered on the river, also make this as an input later
             var map = L.map('map');
 
-            var markers = [
-                [-6.2492472,106.9953392], //Bendung Bekasi (lat, lon) 
-                [-6.4468682,107.3761718] //Bendung Curug Klari (lat, lon)
+            var landmarks = [
+                {
+                    coords: [-6.2492472, 106.9953392],
+                    name: "Bendung Bekasi"
+                },
+                {
+                    coords: [-6.4468682, 107.3761718],
+                    name: "Bendung Curug Klari"
+                }
             ]
             
             // Create markers
-            markers.forEach(function(coords) {
-                L.marker(coords).addTo(map);
+            landmarks.forEach(function(location) {
+                L.marker(location.coords)
+                    .addTo(map)
+                    .bindPopup(location.name)
+                    .openPopup();
             });
             
             // Automatically fit all markers
-            map.fitBounds(markers);
+            map.fitBounds(landmarks);
             
             // Set initial visible area
-            map.fitBounds(markers, {
+            map.fitBounds(landmarks, {
                 padding: [100,100]    
             });
 
