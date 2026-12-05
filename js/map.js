@@ -1,0 +1,91 @@
+// Map centered on the river, also make this as an input later
+var map = L.map('map');
+
+var key_landmarks = [
+    {
+        coords: [-6.2492472, 106.9953392],
+        name: "Bendung Bekasi"
+    },
+    {
+        coords: [-6.4468682, 107.3761718],
+        name: "Bendung Curug Klari"
+    }
+]
+
+// Create markers
+key_landmarks.forEach(function(location) {
+    L.marker(location.coords)
+        .addTo(map)
+        .bindPopup(location.name)
+        ;
+
+    if (
+        location.name === "Bendung Bekasi" &&
+        location.name === "Bendung Curug Klari"
+    ) {
+        marker.openPopup();
+    }
+});
+
+// Automatically fit all markers
+map.fitBounds(
+    key_landmarks.map(location => location.coords),
+    {padding: [100,100]} // give padding from the key landmarks
+);
+
+// OSM tiles
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {attribution:'&copy; OpenStreetMap contributors'}
+).addTo(map)
+
+
+// Create separate layer groups
+var mainRiver = L.layerGroup().addTo(map);
+var rivers = L.layerGroup().addTo(map);
+var reservoirs = L.layerGroup().addTo(map);
+var boundaries = L.layerGroup().addTo(map);
+
+// Load main river
+fetch('wrm/rivers/kalimalang.geojson') // <--------- make this as input
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        style: {
+            color: 'blue',
+            weight: 3
+        }
+    }).addTo(mainRiver));
+
+// Load remaining rivers
+fetch('wrm/rivers/citarum.geojson') // <--------- make this as input
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        style: {
+            color: 'blue',
+            weight: 3
+        }
+    }).addTo(rivers));
+
+// Load reservoirs
+fetch('wrm/reservoirs/jatiluhur.geojson') // <--------- make this as input
+    .then(response => response.json())
+    .then(data => L.geoJSON(data).addTo(dams));
+
+// Load boundaries
+fetch('wrm/adm_boundaries/bekasi_kota.geojson') // <--------- make this as input
+    .then(response => response.json())
+    .then(data => L.geoJSON(data, {
+        style: {
+            color: 'black',
+            weight: 1,
+            fillOpacity: 0.05
+        }
+    }).addTo(boundaries));
+
+// Add layer control
+L.control.layers(null, {
+    "Kalimalang": mainRiver, // <--------- make this as input
+    "Source Rivers": rivers,
+    "Lakes and Reservoirs": reservoirs,
+    "Administrative Boundaries": boundaries
+}).addTo(map);

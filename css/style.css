@@ -1,0 +1,14 @@
+body {
+    margin: 10;
+    font-family: Helvetica, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+}
+
+#map {
+    height: 85vh;
+    width: 80%;
+}
