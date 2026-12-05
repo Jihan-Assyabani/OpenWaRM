@@ -57,7 +57,14 @@
                 L.marker(location.coords)
                     .addTo(map)
                     .bindPopup(location.name)
-                    .openPopup();
+                    ;
+
+                if (
+                    location.name === "Bendung Bekasi" &&
+                    location.name === "Bendung Curug Klari"
+                ) {
+                    marker.openPopup();
+                }
             });
             
             // Automatically fit all markers
