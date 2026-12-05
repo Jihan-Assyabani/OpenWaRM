@@ -7,7 +7,7 @@ OpenWaRM Dashboard
 │   └── map.js
 ├── wrm/
 │   ├── rivers/
-│   ├── reseroirs/
+│   ├── reservoirs/
 │   └── adm_boundaries/
 └── assets/
     └── logo.png
