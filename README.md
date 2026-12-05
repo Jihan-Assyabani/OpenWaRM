@@ -1,5 +1,5 @@
 ```text
-OpenWaRM
+OpenWaRM Dashboard
 │
 ├── index.html
 │
