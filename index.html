@@ -45,6 +45,9 @@
                 [-6.2536536,107.1154294], //Southeast corner (lat, lon) 
                 [-6.2536536,107.1154294]  //Northwest corner (lat, lon)
             ]
+            
+            // Set initial visible area
+            map.fitBounds(bounds);
 
             // OSM tiles
             L.tileLayer(
