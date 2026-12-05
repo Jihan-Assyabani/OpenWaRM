@@ -3,16 +3,16 @@ OpenWaRM Dashboard
 │
 ├── index.html
 │
-├── css
+├── css/
 │   └── style.css
 │
-├── js
+├── js/
 │   └── map.js
 │
-├── wrm
-│   ├── rivers
-│   ├── reseroirs
-│   └── adm_boundaries
+├── wrm/
+│   ├── rivers/
+│   ├── reseroirs/
+│   └── adm_boundaries/
 │
 └── images/
     └── logo.png
