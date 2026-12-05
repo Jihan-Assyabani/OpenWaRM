@@ -1,14 +1,14 @@
-OpenWaRM/
+OpenWaRM
 │
 ├── index.html
 │
-├── css/
+├── css
 │   └── style.css
 │
-├── js/
+├── js
 │   └── map.js
 │
-├── wrm/
+├── wrm
 │   ├── rivers
 │   ├── reseroirs
 │   └── adm_boundaries
