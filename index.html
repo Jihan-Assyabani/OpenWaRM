@@ -41,7 +41,7 @@
             // Map centered on the river, also make this as an input later
             var map = L.map('map');
 
-            var landmarks = [
+            var key_landmarks = [
                 {
                     coords: [-6.2492472, 106.9953392],
                     name: "Bendung Bekasi"
@@ -53,7 +53,7 @@
             ]
             
             // Create markers
-            landmarks.forEach(function(location) {
+            key_landmarks.forEach(function(location) {
                 L.marker(location.coords)
                     .addTo(map)
                     .bindPopup(location.name)
@@ -61,12 +61,10 @@
             });
             
             // Automatically fit all markers
-            map.fitBounds(landmarks);
-            
-            // Set initial visible area
-            map.fitBounds(landmarks, {
-                padding: [100,100]    
-            });
+            map.fitBounds(
+                key_landmarks.map(location => location.coords),
+                {padding: [100,100]} // give padding from the key landmarks
+            );
 
             // OSM tiles
             L.tileLayer(
@@ -74,18 +72,6 @@
                 {attribution:'&copy; OpenStreetMap contributors'}
             ).addTo(map)
 
-            // key landmarks:
-            // Bendung Bekasi
-            //L.marker([-6.2492472,106.9953392])
-            //    .addTo(map)
-            //    .bindPopup('Bendung Bekasi, Kota Bekasi')
-            //    .openPopup()
-            
-            // Bendung Curug Klari
-            // L.marker([-6.4468682,107.3761718])
-            //    .addTo(map)
-            //    .bindPopup('Bendung Curug Klari, Karawang')
-            //    .openPopup()
         </script>
     </body>
 </html>
