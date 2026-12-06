@@ -32,13 +32,36 @@ var key_landmarks = [
 
 // Create markers
 key_landmarks.forEach(function(location) {
+
+    // Popup content
+    var popupContent = `
+        <div style="width:250px;">
+
+            <h3>${location.name}</h3>
+
+            <img src="${location.photo}"
+                 alt="${location.name}"
+                 style="width:100%; border-radius:5px;">
+
+            <hr>
+
+            <b>River:</b> ${location.river}<br>
+            <b>Type:</b> ${location.type}<br>
+
+            <p>${location.description}</p>
+
+        </div>
+    `;
+    
+    // Create marker
     L.marker(location.coords)
         .addTo(map)
         .bindPopup(location.name)
         ;
 
+    // Automatic open selected landmarks
     if (
-        location.name === "Bendung Bekasi" &&
+        location.name === "Bendung Bekasi" ||
         location.name === "Bendung Curug Klari"
     ) {
         marker.openPopup();
@@ -51,24 +74,7 @@ map.fitBounds(
     {padding: [100,100]} // give padding from the key landmarks
 );
 
-// Show details of the landmark
-var popupContent = `
-    <div style="width: 250px;">
 
-        <h3>${location.name}</h3>
-
-        <img src="${location.photo}"
-             style="width:100%; border-radius:5px;">
-
-        <hr>
-
-        <b>River:</b> ${location.river}<br>
-        <b>Type:</b> ${location.type}<br>
-
-        <p>${location.description}</p>
-
-    </div>
-`;
 
 
 // =====================================
