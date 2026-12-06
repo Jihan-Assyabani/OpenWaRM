@@ -16,24 +16,32 @@ var key_landmarks = [
     {
         coords: [-6.2492472, 106.9953392],
         name: "Bendung Bekasi",
-        photo: "assets/images/syphon_bekasi.jpg"
+        photo: "assets/images/syphon_bekasi.jpg",
+        river: "Bekasi River",
+        type: "Siphon",
+        description: "Water infrastructure at Bekasi."
     },
     {
         coords: [-6.2918308, 107.1152153],
         name: "Bendung Cikarang",
-        photo: "assets/images/bendung_cikarang.jpg"
+        photo: "assets/images/bendung_cikarang.jpg",
+        river: "Cikarang River",
+        type: "Weir",
+        description: "Water infrastructure at Cikarang."
     },
     {
         coords: [-6.4468682, 107.3761718],
         name: "Bendung Curug Klari",
-        photo: "assets/images/bendung_curug.jpg"
+        photo: "assets/images/bendung_curug.jpg",
+        river: "Citarum River",
+        type: "Weir",
+        description: "Water infrastructure at Curug Klari."
     }
-]
+];
 
 // Create markers
 key_landmarks.forEach(function(location) {
 
-    // Popup content
     var popupContent = `
         <div style="width:250px;">
 
@@ -52,14 +60,12 @@ key_landmarks.forEach(function(location) {
 
         </div>
     `;
-    
-    // Create marker
-    L.marker(location.coords)
-        .addTo(map)
-        .bindPopup(location.name)
-        ;
 
-    // Automatic open selected landmarks
+    var marker = L.marker(location.coords)
+        .addTo(map)
+        .bindPopup(popupContent);
+
+    // Automatically open selected landmarks
     if (
         location.name === "Bendung Bekasi" ||
         location.name === "Bendung Curug Klari"
@@ -67,15 +73,6 @@ key_landmarks.forEach(function(location) {
         marker.openPopup();
     }
 });
-
-// Automatically fit all markers
-map.fitBounds(
-    key_landmarks.map(location => location.coords),
-    {padding: [100,100]} // give padding from the key landmarks
-);
-
-
-
 
 // =====================================
 // WRM layer groups
